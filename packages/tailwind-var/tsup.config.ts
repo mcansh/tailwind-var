@@ -1,8 +1,8 @@
+import { globSync } from "node:fs";
 import { defineConfig } from "tsup";
-import glob from "glob";
 
 export default defineConfig((options) => {
-  let entry = glob.sync("src/**/*.ts");
+  let entry = globSync("src/**/*.ts");
   let target = "es2019";
 
   return [
@@ -12,6 +12,8 @@ export default defineConfig((options) => {
       sourcemap: true,
       target,
       bundle: true,
+      dts: true,
+      clean: true,
       noExternal: ["ts-extras"],
     },
 
@@ -20,7 +22,6 @@ export default defineConfig((options) => {
       format: "esm",
       sourcemap: true,
       target,
-      dts: true,
     },
   ];
 });
