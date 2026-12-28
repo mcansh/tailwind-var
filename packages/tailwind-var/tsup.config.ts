@@ -12,6 +12,8 @@ export default defineConfig((options) => {
       sourcemap: true,
       target,
       bundle: true,
+      dts: true,
+      clean: true,
       noExternal: ["ts-extras"],
     },
 
@@ -20,7 +22,6 @@ export default defineConfig((options) => {
       format: "esm",
       sourcemap: true,
       target,
-      dts: true,
     },
   ];
 });
