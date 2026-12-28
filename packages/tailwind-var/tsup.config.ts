@@ -1,8 +1,8 @@
+import { globSync } from "node:fs";
 import { defineConfig } from "tsup";
-import glob from "glob";
 
 export default defineConfig((options) => {
-  let entry = glob.sync("src/**/*.ts");
+  let entry = globSync("src/**/*.ts");
   let target = "es2019";
 
   return [

@@ -11,3 +11,12 @@ module.exports = {
   plugins: [addVariablesForColors()],
 };
 ```
+
+## Development
+
+Use Node 22.18 or newer and pnpm 7.
+
+```
+pnpm install
+pnpm --filter ./packages/* --filter ./example build
+```
